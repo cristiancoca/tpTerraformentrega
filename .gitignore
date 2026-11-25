@@ -1,0 +1,18 @@
+# Archivos locales y caché de Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+
+# Variables sensibles y tokens locales
+.env
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Volúmenes locales de contenedores (Flink)
+checkpoints/
+
