@@ -77,16 +77,17 @@ data "aws_iam_policy_document" "bucket_policy" {
     resources = ["${aws_s3_bucket.data_lake.arn}/*"]
 
     condition {
-      test     = "StringNotEquals"
+      test     = "StringNotEqualsIfExists"
       variable = "aws:SourceVpc"
       values   = [var.vpc_id]
     }
 
     condition {
       test     = "BoolIfExists"
-      variable = "aws:PrincipalIsAWSService"
+      variable = "aws:ViaAWSService"
       values   = ["false"]
     }
+
   }
 }
 

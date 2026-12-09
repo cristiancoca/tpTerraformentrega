@@ -70,6 +70,12 @@ resource "aws_iam_role" "firehose_role" {
   })
 }
 
+#data "aws_kms_key" "kinesis" {
+#  key_id = "alias/aws/kinesis"
+#  depends_on = [aws_kinesis_stream.ingestion_stream]
+#}
+
+
 data "aws_iam_policy_document" "firehose_permissions" {
   # Leer desde el Kinesis Data Stream origen
   statement {
@@ -124,6 +130,7 @@ data "aws_iam_policy_document" "firehose_permissions" {
       "kms:GenerateDataKey"
     ]
     resources = ["*"]
+    # En AWS real dejar resources = [data.aws_kms_key.kinesis.arn]
   }
 }
 
