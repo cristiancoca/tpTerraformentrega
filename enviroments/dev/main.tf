@@ -23,3 +23,15 @@ module "identity" {
   allowed_prefix  = var.allowed_s3_prefix
 }
 
+module "kinesis" {
+  source = "../../modules/kinesis"
+
+  name_prefix          = var.project_prefix
+  environment          = var.environment
+  shard_count          = 2
+  data_lake_bucket_arn = module.storage.data_lake_bucket_arn
+  buffering_size       = 5
+  buffering_interval   = 60
+}
+
+
