@@ -23,4 +23,15 @@ output "control_plane_audit_role_arn" {
   value       = module.identity.control_plane_audit_role_arn
 }
 
+output "kinesis_stream_name" {
+  description = "Nombre del Kinesis Data Stream de ingesta"
+  value       = module.kinesis.kinesis_stream_name
+}
+
+output "firehose_delivery_stream_name" {
+  description = "Nombre del delivery stream de Kinesis Data Firehose"
+  value       = module.kinesis.firehose_delivery_stream_name
+}
+
+
 
